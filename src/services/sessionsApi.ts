@@ -11,10 +11,11 @@ export async function getSessions(): Promise<TutorSession[]> {
   return (data ?? []) as TutorSession[];
 }
 export type Booking = {
-  id: string;
-  session_id: string;
-  student_name: string | null;
-  notes: string | null;
+  id: string | number;
+  session_id: number | string;
+  student_id: string | null;
+  topic: string | null;
+  checked_in: boolean;
   created_at: string;
   session?: TutorSession;
 };
@@ -51,9 +52,9 @@ export async function getMyBookings(): Promise<Booking[]> {
 }
 
 export async function createBooking(input: {
-  session_id: string;
-  student_name: string;
-  notes?: string;
+  session_id: number;
+  student_id: string;
+  topic: string;
 }): Promise<void> {
   const { error } = await supabase.from('bookings').insert(input);
   if (error) {
